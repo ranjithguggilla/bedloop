@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest --cov=bedloop --cov-report=term
+
+  build-artifact:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Run the study and draw the charts
+        run: |
+          bedloop run --bootstrap 100
+          bedloop charts
+      - name: Check the headline numbers were written
+        run: python -c "import json; m=json.load(open('outputs/metrics.json')); print(m['shipped'], m['test'][m['shipped']]['auc'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bedloop-model-and-metrics
+          path: |
+            outputs/model.joblib
+            outputs/metrics.json
+            outputs/table1.csv
+            assets/*.png
