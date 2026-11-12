@@ -1,0 +1,452 @@
+{
+  "seed": 11,
+  "data": {
+    "encounters_raw": 101766,
+    "removed_death_or_hospice": 2423,
+    "encounters": 99343,
+    "patients": 69990,
+    "encounters_per_patient_max": 40,
+    "patients_with_repeat_stays": 16341,
+    "readmit_30d_rate": 0.11388824577474005
+  },
+  "split": {
+    "train_encounters": 79502,
+    "test_encounters": 19841,
+    "train_patients": 55992,
+    "test_patients": 13998,
+    "patient_overlap": 0.0
+  },
+  "cv": [
+    {
+      "model": "lace_only",
+      "cv_log_loss": 0.3510668577246822,
+      "cv_se": 0.002414211828691225,
+      "cv_auc": 0.5740433033520291
+    },
+    {
+      "model": "compact_logit",
+      "cv_log_loss": 0.3392096245687798,
+      "cv_se": 0.002089308560329084,
+      "cv_auc": 0.6583902340899098
+    },
+    {
+      "model": "full_logit",
+      "cv_log_loss": 0.33806452909887785,
+      "cv_se": 0.002153847178232132,
+      "cv_auc": 0.6617088604217056
+    },
+    {
+      "model": "boosting",
+      "cv_log_loss": 0.33446221826183953,
+      "cv_se": 0.002308627200981284,
+      "cv_auc": 0.6722612673596566
+    }
+  ],
+  "shipped": "boosting",
+  "one_se_margin": 0.002308627200981284,
+  "test": {
+    "lace_only": {
+      "auc": 0.5755759589658104,
+      "avg_precision": 0.13996028949793426,
+      "log_loss": 0.3515303232615763,
+      "brier": 0.1003858666205785,
+      "ece": 0.004336333154451838,
+      "mean_pred": 0.11324430151479886,
+      "base_rate": 0.11410715185726526
+    },
+    "compact_logit": {
+      "auc": 0.6488848234853971,
+      "avg_precision": 0.21115556424419013,
+      "log_loss": 0.3396663894855363,
+      "brier": 0.09738252585160181,
+      "ece": 0.00924654273467133,
+      "mean_pred": 0.11353059601281701,
+      "base_rate": 0.11410715185726526
+    },
+    "full_logit": {
+      "auc": 0.6542481883347797,
+      "avg_precision": 0.21686509913837815,
+      "log_loss": 0.3380935779756325,
+      "brier": 0.09700949356977968,
+      "ece": 0.006238139211445086,
+      "mean_pred": 0.1130456707398285,
+      "base_rate": 0.11410715185726526
+    },
+    "boosting": {
+      "auc": 0.6642544007779199,
+      "avg_precision": 0.22345153317291971,
+      "log_loss": 0.33574173940423835,
+      "brier": 0.09651599188788036,
+      "ece": 0.0038887951997525552,
+      "mean_pred": 0.11322246400493022,
+      "base_rate": 0.11410715185726526
+    }
+  },
+  "calibration": {
+    "raw": {
+      "auc": 0.6642544007779199,
+      "avg_precision": 0.22345153317291971,
+      "log_loss": 0.33574173940423835,
+      "brier": 0.09651599188788036,
+      "ece": 0.0038887951997525552,
+      "mean_pred": 0.11322246400493022,
+      "base_rate": 0.11410715185726526
+    },
+    "isotonic": {
+      "auc": 0.6632548362168597,
+      "avg_precision": 0.21548783071419747,
+      "log_loss": 0.33620068607132864,
+      "brier": 0.09661610464077985,
+      "ece": 0.004743806940142505,
+      "mean_pred": 0.11336427563467459,
+      "base_rate": 0.11410715185726526
+    }
+  },
+  "bootstrap": {
+    "auc_shipped": {
+      "lo": 0.6475766914808131,
+      "hi": 0.6779778979216534
+    },
+    "auc_lace": {
+      "lo": 0.5632800330227824,
+      "hi": 0.5877857762815093
+    },
+    "auc_gain_vs_lace": {
+      "lo": 0.07270287305822114,
+      "hi": 0.1043865088488352
+    },
+    "auc_gain_vs_compact": {
+      "lo": 0.009820637896368722,
+      "hi": 0.02069452894690981
+    },
+    "precision_at_capacity": {
+      "lo": 0.19840857352480512,
+      "hi": 0.23245720801724357
+    },
+    "precision_at_capacity_lace": {
+      "lo": 0.14102683398247526,
+      "hi": 0.16568506091756488
+    },
+    "lift_at_capacity": {
+      "lo": 1.7715558497057007,
+      "hi": 1.9824380086057678
+    },
+    "recall_at_capacity": {
+      "lo": 0.3543094919644184,
+      "hi": 0.3964970883523011
+    }
+  },
+  "capacity": [
+    {
+      "flag_rate": 0.05,
+      "model_precision": 0.3185483870967742,
+      "model_recall": 0.13957597173144876,
+      "model_lift": 2.7916601362133817,
+      "lace_precision": 0.16330645161290322,
+      "lace_recall": 0.0715547703180212,
+      "lace_lift": 1.4311675381853413,
+      "random_recall": 0.05
+    },
+    {
+      "flag_rate": 0.1,
+      "model_precision": 0.26411290322580644,
+      "model_recall": 0.2314487632508834,
+      "model_lift": 2.3146042901516015,
+      "lace_precision": 0.15826612903225806,
+      "lace_recall": 0.13869257950530034,
+      "lace_lift": 1.3869957005870284,
+      "random_recall": 0.1
+    },
+    {
+      "flag_rate": 0.2,
+      "model_precision": 0.2157258064516129,
+      "model_recall": 0.37809187279151946,
+      "model_lift": 1.8905546492077967,
+      "lace_precision": 0.1507056451612903,
+      "lace_recall": 0.26413427561837455,
+      "lace_lift": 1.3207379441895588,
+      "random_recall": 0.2
+    },
+    {
+      "flag_rate": 0.3,
+      "model_precision": 0.1917002688172043,
+      "model_recall": 0.5039752650176679,
+      "model_lift": 1.6800022233225047,
+      "lace_precision": 0.1478494623655914,
+      "lace_recall": 0.38869257950530034,
+      "lace_lift": 1.2957072362171815,
+      "random_recall": 0.3
+    }
+  ],
+  "daily_lists": {
+    "days": 66,
+    "heap_matches_sort": true,
+    "readmissions_per_day": {
+      "model": 12.696969696969697,
+      "lace": 9.166666666666666,
+      "random": 6.742424242424242
+    },
+    "readmissions_in_day_sd": {
+      "model": 3.6118169174560113,
+      "lace": 2.890745622916388,
+      "random": 2.476415561377782
+    },
+    "all_readmissions_per_day": 34.24242424242424
+  },
+  "economics": {
+    "assumptions": {
+      "cost_per_readmission": 15000.0,
+      "cost_per_outreach": 250.0,
+      "effect_of_outreach": 0.2,
+      "calls_per_day": 60,
+      "discharges_per_day": 300
+    },
+    "break_even_probability": 0.08333333333333333,
+    "share_above_break_even": 0.6037498109974295,
+    "lists": {
+      "model": {
+        "flagged": 3968,
+        "readmissions_caught": 856.0,
+        "prevented": 171.20000000000002,
+        "gross_saving": 2568000.0000000005,
+        "outreach_spend": 992000.0,
+        "net": 1576000.0000000005,
+        "net_per_1000_discharges": 79431.48026813167,
+        "net_per_year": 8697747.089360416
+      },
+      "lace": {
+        "flagged": 3968,
+        "readmissions_caught": 611.0,
+        "prevented": 122.2,
+        "gross_saving": 1833000.0,
+        "outreach_spend": 992000.0,
+        "net": 841000.0,
+        "net_per_1000_discharges": 42386.976462879895,
+        "net_per_year": 4641373.922685348
+      },
+      "random": {
+        "flagged": 3968,
+        "readmissions_caught": 471.0,
+        "prevented": 94.2,
+        "gross_saving": 1413000.0,
+        "outreach_spend": 992000.0,
+        "net": 421000.0,
+        "net_per_1000_discharges": 21218.68857416461,
+        "net_per_year": 2323446.398871025
+      }
+    },
+    "break_even_effect_model": 0.07725856697819314,
+    "break_even_effect_random": 0.14041047416843597,
+    "net_per_1000_ci": {
+      "model": [
+        70393.52634822154,
+        90431.31579720993
+      ],
+      "lace": [
+        34926.986665902936,
+        50561.61707452118
+      ],
+      "random": [
+        14322.524257458443,
+        28115.60351267969
+      ],
+      "model_minus_lace": [
+        28084.108151173812,
+        45434.47152105031
+      ],
+      "model_minus_random": [
+        48361.77249272461,
+        68605.48383363603
+      ]
+    },
+    "unconstrained": {
+      "flag_share": 0.6037498109974295,
+      "net_per_year": 12761018.849856358,
+      "net_per_1000": 116538.98493019506
+    }
+  },
+  "fairness": {
+    "race": [
+      {
+        "group": "Caucasian",
+        "n": 14837,
+        "positives": 1760,
+        "flag_rate": 0.2017254161892566,
+        "recall": 0.3846590909090909,
+        "precision": 0.22619445372535918,
+        "observed_rate": 0.11862236301139044,
+        "mean_pred": 0.11433141776704138,
+        "obs_over_pred": 1.0375307621312995
+      },
+      {
+        "group": "AfricanAmerican",
+        "n": 3769,
+        "positives": 384,
+        "flag_rate": 0.20907402494030247,
+        "recall": 0.3515625,
+        "precision": 0.1713197969543147,
+        "observed_rate": 0.10188378880339613,
+        "mean_pred": 0.11342381971155323,
+        "obs_over_pred": 0.8982574300750547
+      },
+      {
+        "group": "Unknown",
+        "n": 421,
+        "positives": 37,
+        "flag_rate": 0.1187648456057007,
+        "recall": 0.2972972972972973,
+        "precision": 0.22,
+        "observed_rate": 0.08788598574821853,
+        "mean_pred": 0.0937222898579523,
+        "obs_over_pred": 0.9377276833656175
+      },
+      {
+        "group": "Hispanic",
+        "n": 413,
+        "positives": 46,
+        "flag_rate": 0.1937046004842615,
+        "recall": 0.45652173913043476,
+        "precision": 0.2625,
+        "observed_rate": 0.11138014527845036,
+        "mean_pred": 0.10284027319040835,
+        "obs_over_pred": 1.083040153658776
+      },
+      {
+        "group": "Other",
+        "n": 278,
+        "positives": 27,
+        "flag_rate": 0.17266187050359713,
+        "recall": 0.4074074074074074,
+        "precision": 0.22916666666666666,
+        "observed_rate": 0.09712230215827339,
+        "mean_pred": 0.1083133861013361,
+        "obs_over_pred": 0.8966786622976357
+      },
+      {
+        "group": "Asian",
+        "n": 123,
+        "positives": 10,
+        "flag_rate": 0.08130081300813008,
+        "recall": 0.2,
+        "precision": 0.2,
+        "observed_rate": 0.08130081300813008,
+        "mean_pred": 0.08598413191362214,
+        "obs_over_pred": 0.9455327535294905
+      }
+    ],
+    "gender": [
+      {
+        "group": "Female",
+        "n": 10679,
+        "positives": 1199,
+        "flag_rate": 0.21144301900927054,
+        "recall": 0.40450375312760634,
+        "precision": 0.21479185119574845,
+        "observed_rate": 0.11227643037737615,
+        "mean_pred": 0.11600942527964245,
+        "obs_over_pred": 0.9678216240338416
+      },
+      {
+        "group": "Male",
+        "n": 9162,
+        "positives": 1065,
+        "flag_rate": 0.18674961798733902,
+        "recall": 0.3492957746478873,
+        "precision": 0.217416715371128,
+        "observed_rate": 0.11624099541584806,
+        "mean_pred": 0.10997405105441158,
+        "obs_over_pred": 1.0569856643576383
+      }
+    ],
+    "age_band": [
+      {
+        "group": "60-79",
+        "n": 9430,
+        "positives": 1066,
+        "flag_rate": 0.2073170731707317,
+        "recall": 0.36679174484052535,
+        "precision": 0.2,
+        "observed_rate": 0.11304347826086956,
+        "mean_pred": 0.11486128049277959,
+        "obs_over_pred": 0.9841739337737551
+      },
+      {
+        "group": "40-59",
+        "n": 5316,
+        "positives": 549,
+        "flag_rate": 0.1670428893905192,
+        "recall": 0.38979963570127507,
+        "precision": 0.240990990990991,
+        "observed_rate": 0.10327313769751693,
+        "mean_pred": 0.1020161056048855,
+        "obs_over_pred": 1.0123218984412128
+      },
+      {
+        "group": "80+",
+        "n": 3693,
+        "positives": 467,
+        "flag_rate": 0.22258326563769293,
+        "recall": 0.32548179871520344,
+        "precision": 0.18491484184914841,
+        "observed_rate": 0.1264554562686163,
+        "mean_pred": 0.12339630361309775,
+        "obs_over_pred": 1.0247912827689745
+      },
+      {
+        "group": "under 40",
+        "n": 1402,
+        "positives": 182,
+        "flag_rate": 0.21683309557774608,
+        "recall": 0.5494505494505495,
+        "precision": 0.32894736842105265,
+        "observed_rate": 0.12981455064194009,
+        "mean_pred": 0.11789220159498402,
+        "obs_over_pred": 1.1011292425254304
+      }
+    ]
+  },
+  "split_study": [
+    {
+      "model": "boosting",
+      "split": "patient",
+      "auc": 0.6757914324806835,
+      "sd": 0.0043827740135966055,
+      "overlap": 0.0
+    },
+    {
+      "model": "boosting",
+      "split": "row",
+      "auc": 0.6710868464803662,
+      "sd": 0.004479087136108784,
+      "overlap": 0.4143338869595853
+    },
+    {
+      "model": "full_logit",
+      "split": "patient",
+      "auc": 0.6617974529559292,
+      "sd": 0.004551578940902897,
+      "overlap": 0.0
+    },
+    {
+      "model": "full_logit",
+      "split": "row",
+      "auc": 0.6586659396714756,
+      "sd": 0.005009417257927384,
+      "overlap": 0.4143338869595853
+    }
+  ],
+  "expired_study": {
+    "rows_removed": 2423,
+    "readmit_rate_removed": 0.017746595130004126,
+    "auc_all_rows": 0.6815314268200239,
+    "auc_eligible_rows": 0.67755927891264,
+    "excluded_share_of_test": 0.0254839500122519
+  },
+  "ordered_split": {
+    "auc": 0.6647657737272494,
+    "patient_overlap": 0.2545674165785898,
+    "base_rate_train": 0.11519490651030526,
+    "base_rate_test": 0.10866173436005838
+  },
+  "runtime_seconds": 93.2
+}
